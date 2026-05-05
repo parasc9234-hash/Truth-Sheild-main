@@ -1,116 +1,147 @@
-# Welcome to your Lovable project
+🛡️ Truth Shield
+AI-Powered Fake News Detection & Content Intelligence Platform
+<p align="center"> <img src="https://img.shields.io/badge/AI-NLP-blueviolet?style=for-the-badge"/> <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi"/> <img src="https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react"/> <img src="https://img.shields.io/badge/IBM-Watson%20NLU-052FAD?style=for-the-badge&logo=ibm"/> <img src="https://img.shields.io/badge/Auth-IBM%20App%20ID-5C2D91?style=for-the-badge"/> <img src="https://img.shields.io/badge/Deploy-Render-46E3B7?style=for-the-badge"/> <img src="https://img.shields.io/github/license/your-username/truth-shield?style=for-the-badge"/> </p> <p align="center"> <b>Detect misinformation. Understand content. Build trust.</b> </p>
+🌟 What is Truth Shield?
 
-## Project info
+Truth Shield is a production-oriented AI platform that evaluates the credibility of news/content using Machine Learning + IBM Watson NLU, wrapped with secure authentication (IBM App ID) and a modern web interface.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+It delivers actionable insights—not just labels—by combining classification with sentiment, entities, and keyword extraction.
 
-## How can I edit this code?
+✨ Key Features
+🔍 Fake News Classification (Real vs Fake)
+🧠 IBM Watson NLU Insights
+Sentiment
+Keywords
+Entities
+Emotion
+🔐 Secure Login (IBM App ID)
+🖼️ Image Analysis Pipeline (CV + DL)
+📊 Confidence Scores + Explainability
+⚡ Responsive UI (React + Tailwind)
+🧭 System Architecture
+🧰 Tech Stack
 
-There are several ways of editing your application.
+Frontend
 
-**Use Lovable**
+React.js, TypeScript, Tailwind CSS
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Backend
 
-Changes made via Lovable will be committed automatically to this repo.
+FastAPI, Uvicorn
 
-**Use your preferred IDE**
+AI / ML
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+PyTorch, Transformers (HuggingFace), OpenCV, NumPy
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+IBM Cloud
 
-Follow these steps:
+Watson Natural Language Understanding (NLU)
+IBM App ID (Authentication)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Deployment
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## IBM services added
-
-### IBM App ID login
-
-The app now requires IBM App ID login only when a user starts an action, such as uploading media for analysis or opening the cybercrime report flow. There is no separate IBM login button on the screen.
-
-Create an App ID **Single-page application** credential in IBM Cloud, add your local and deployed URLs as redirect URIs, then set:
-
-```sh
-VITE_IBM_APP_ID_CLIENT_ID=your_ibm_app_id_spa_client_id
-VITE_IBM_APP_ID_DISCOVERY_ENDPOINT=your_ibm_app_id_discovery_endpoint
-```
-
-The redirect URI must match the app origin, for example `http://127.0.0.1:8080` during local development.
-
-### IBM Watson NLU
-
-The project now has an optional IBM Watson Natural Language Understanding integration. It analyzes the caption, headline, or claim that is submitted with an uploaded file and adds sentiment, emotion, keywords, entities, and language-risk signals to the detection report.
-
-To enable it:
-
-```sh
+Render (Backend), Vercel/Netlify (Frontend)
+📂 Repository Structure
+Truth-Shield/
+├── backend/
+│   ├── main.py
+│   ├── inference.py
+│   ├── models/
+│   └── requirements.txt
+├── src/                # React frontend
+├── public/
+├── package.json
+└── README.md
+🚀 Quick Start
+1) Clone
+git clone https://github.com/your-username/truth-shield.git
+cd truth-shield
+2) Backend Setup
 cd backend
 pip install -r requirements.txt
-```
+3) Run Backend
+uvicorn main:app --reload
+4) Frontend Setup
+npm install
+npm run dev
+🔐 Environment Variables
 
-Copy `.env.example` to `.env`, then fill in:
+Create backend/.env:
 
-```sh
-IBM_WATSON_NLU_APIKEY=your_ibm_watson_nlu_api_key
-IBM_WATSON_NLU_URL=your_ibm_watson_nlu_service_url
-IBM_WATSON_NLU_VERSION=2022-04-07
-```
+# IBM Watson NLU
+IBM_API_KEY=your_ibm_api_key
+IBM_SERVICE_URL=your_watson_url
 
-The integration is safe to keep disabled during development. If the IBM credentials are not present, the backend returns a `not_configured` status and the image detector still works.
+# IBM App ID
+IBM_APP_ID_CLIENT_ID=your_client_id
+IBM_APP_ID_SECRET=your_secret
 
-Best IBM services to add next, in shortest-time order:
+# (Optional) App settings
+ENV=development
+PORT=10000
+🧠 How It Works
+User Authentication via IBM App ID
+Input: Text or image
+Processing:
+NLP classification (ML model)
+Watson NLU analysis (sentiment, entities, keywords)
+Optional CV pipeline for images
+Output:
+Label (Real/Fake)
+Confidence score
+Structured insights
+📸 Screenshots (Add Yours)
 
-- IBM Watson Speech to Text: transcribe audio/video, then pass the transcript into Watson NLU.
-- IBM Cloud Object Storage: store uploaded evidence files and generated analysis reports.
-- IBM watsonx.ai Runtime: use a Granite model for report summaries or claim-review prompts.
-- IBM Cloud Code Engine: deploy the FastAPI backend as a managed container app.
+Add 2–4 images or a short GIF for better visibility.
 
-## How can I deploy this project?
+![Home](./assets/home.png)
+![Result](./assets/result.png)
+🎬 Demo
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+👉 Live Backend: https://truth-shield.onrender.com
 
-## Can I connect a custom domain to my Lovable project?
+👉 Frontend: (add your Vercel/Netlify link)
 
-Yes, you can!
+🏷️ API Endpoints (Sample)
+POST /analyze
+Content-Type: application/json
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+{
+  "text": "Your news/content here"
+}
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Response
+
+{
+  "label": "Fake",
+  "confidence": 0.92,
+  "sentiment": "negative",
+  "entities": ["..."],
+  "keywords": ["..."]
+}
+🛠️ Deployment Notes (Render)
+Root Directory: backend
+Build Command: pip install -r requirements.txt
+
+Start Command:
+
+uvicorn main:app --host 0.0.0.0 --port 10000
+📈 Roadmap
+🌍 Multi-language detection
+📊 Analytics dashboard
+🧠 BERT fine-tuning
+📱 Mobile app
+🔎 Source credibility graph
+🤝 Contributing
+
+PRs are welcome. For major changes, open an issue first to discuss scope and design.
+
+👨‍💻 Author
+
+Paras Raj Chauhan
+B.Tech CSE, SRM University Delhi NCR
+GitHub: https://github.com/paras9234-hash
+
+📄 License
+
+MIT License (or your choice)
