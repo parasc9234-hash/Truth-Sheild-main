@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+ibm-watson>=7.0.0
+pillow
+torch
+torchvision
+transformers
+timm
+accelerate
+opencv-python
+numpy
